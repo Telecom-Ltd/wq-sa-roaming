@@ -38,4 +38,13 @@
 3. 重启手机，到蜂窝设置确认 5G / 独立 5G，APN 仍为记录值（如 cmhk），打电话不掉 5G 即成功。
 4. 出问题点「一键还原」再重启。系统更新、换卡后可能被还原，重做一遍即可。
 
-WQ Files 与本模块均为 GPL-3.0-or-later。只在自己的手机上操作。
+## 开源声明
+
+本项目以 **GPL-3.0-or-later** 发布，完整许可文本见 `LICENSE`，署名与上游说明见 `NOTICE.md`。
+
+- 上游：[WQ Files](https://github.com/kolbicz/WQFiles) by kolbicz，GPL-3.0-or-later
+- worse_query 技术：forcequit (Taj C)，GPL-3.0-or-later
+- hotd0g 技术：lost (@lost_fnm)，GPL-3.0-or-later
+- 本项目改动：新增 `WQSA.h` / `WQSA.m` SA 漫游模块与 GitHub Actions 编译/发布流水线，同样以 GPL-3.0-or-later 发布；对应源码即本仓库与上游仓库。
+
+只在自己的手机上操作，不提供任何担保。
