@@ -1,5 +1,7 @@
 # WQ Files + SA 漫游（一体版）
 
+作者：[Telecom-Ltd](https://github.com/Telecom-Ltd) · 仓库：[Telecom-Ltd/wq-sa-roaming](https://github.com/Telecom-Ltd/wq-sa-roaming) · [发行版下载](https://github.com/Telecom-Ltd/wq-sa-roaming/releases)
+
 把 SA 漫游功能直接做进 WQ Files，用它现有的沙盒外访问能力一键完成替换，不再需要 Acrobat 中转、手动搬文件。支持 iOS 27.0.1 及以上（WQ 本身支持 iOS 15–27）。
 
 ## 功能（App 内新增「SA漫游」入口）

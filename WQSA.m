@@ -318,7 +318,7 @@ enum {
         case SASectionData: return 9;
         case SASectionActions: return 3;
         case SASectionSettings: return 8;
-        default: return 1;
+        default: return 6;
     }
 }
 
@@ -331,7 +331,7 @@ enum {
         case SASectionData: return @"数据修改";
         case SASectionActions: return @"操作";
         case SASectionSettings: return @"直达设置";
-        default: return @"说明";
+        default: return @"关于与开源";
     }
 }
 
@@ -429,11 +429,33 @@ enum {
             break;
         }
         default: {
-            cell.selectionStyle = UITableViewCellSelectionStyleNone;
-            cell.textLabel.text = @"先把要开启 SA 的卡设为上网卡。一键开启会先把原链接备份为 .bak，绝不删除；"
-                @"重启后到蜂窝设置确认 5G / 独立 5G，APN 应仍为记录值。系统更新、换卡后可能被还原，重做一遍即可。"
-                @"只在自己的手机上操作。";
-            cell.detailTextLabel.text = nil;
+            if (row == 0) {
+                cell.textLabel.text = @"作者 GitHub";
+                cell.detailTextLabel.text = @"Telecom-Ltd（github.com/Telecom-Ltd）";
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            } else if (row == 1) {
+                cell.textLabel.text = @"项目仓库";
+                cell.detailTextLabel.text = @"github.com/Telecom-Ltd/wq-sa-roaming";
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            } else if (row == 2) {
+                cell.textLabel.text = @"发行版下载";
+                cell.detailTextLabel.text = @"github.com/Telecom-Ltd/wq-sa-roaming/releases";
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            } else if (row == 3) {
+                cell.textLabel.text = @"上游项目";
+                cell.detailTextLabel.text = @"WQ Files by kolbicz（github.com/kolbicz/WQFiles）";
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            } else if (row == 4) {
+                cell.textLabel.text = @"开源许可";
+                cell.detailTextLabel.text = @"GPL-3.0-or-later；worse_query by forcequit，hotd0g by lost";
+                cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+            } else {
+                cell.selectionStyle = UITableViewCellSelectionStyleNone;
+                cell.textLabel.text = @"先把要开启 SA 的卡设为上网卡。一键开启会先把原链接备份为 .bak，绝不删除；"
+                    @"重启后到蜂窝设置确认 5G / 独立 5G，APN 应仍为记录值。系统更新、换卡后可能被还原，重做一遍即可。"
+                    @"只在自己的手机上操作。";
+                cell.detailTextLabel.text = nil;
+            }
             break;
         }
     }
@@ -651,6 +673,20 @@ enum {
         }
         case SASectionSettings: {
             [self openSettingsRow:row];
+            break;
+        }
+        case SASectionAbout: {
+            NSArray<NSString *> *urls = @[
+                @"https://github.com/Telecom-Ltd",
+                @"https://github.com/Telecom-Ltd/wq-sa-roaming",
+                @"https://github.com/Telecom-Ltd/wq-sa-roaming/releases",
+                @"https://github.com/kolbicz/WQFiles",
+                @"https://github.com/Telecom-Ltd/wq-sa-roaming/blob/main/NOTICE.md",
+            ];
+            if (row >= 0 && row < (NSInteger)urls.count) {
+                NSURL *url = [NSURL URLWithString:urls[(NSUInteger)row]];
+                if (url) [UIApplication.sharedApplication openURL:url options:@{} completionHandler:nil];
+            }
             break;
         }
         default: break;
