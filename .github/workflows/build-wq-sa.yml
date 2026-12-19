@@ -58,12 +58,15 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           TAG="v1.0.0"
-          NOTES="WQ Files + SA roaming for iOS 27.0.1+. One-tap carrier-bundle swap, data editing, direct Settings links. Sign with AltStore/SideStore keeping the App Group entitlement."
+          NOTES="WQ Files + SA roaming for iOS 27.0.1+. One-tap carrier-bundle swap, data editing, direct Settings links. Sign with AltStore/SideStore keeping the App Group entitlement. Licensed GPL-3.0-or-later; upstream WQ Files by kolbicz (github.com/kolbicz/WQFiles), worse_query by forcequit, hotd0g by lost. See NOTICE.md and LICENSE."
+          cp upstream/LICENSE ./LICENSE
+          cp sa-module/NOTICE.md ./NOTICE.md
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" WQFiles-SA.ipa WQFiles-SA-hotd0g.ipa --clobber
+            gh release upload "$TAG" WQFiles-SA.ipa WQFiles-SA-hotd0g.ipa LICENSE NOTICE.md --clobber
           else
-            gh release create "$TAG" WQFiles-SA.ipa WQFiles-SA-hotd0g.ipa --title "WQ Files + SA Roaming $TAG" --notes "$NOTES"
+            gh release create "$TAG" WQFiles-SA.ipa WQFiles-SA-hotd0g.ipa LICENSE NOTICE.md --title "WQ Files + SA Roaming $TAG" --notes "$NOTES"
           fi
           gh release view "$TAG" --json url --jq .url
