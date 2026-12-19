@@ -1,0 +1,69 @@
+name: Build WQ Files + SA roaming (Xcode)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout SA integration module
+        uses: actions/checkout@v4
+        with:
+          path: sa-module
+      - name: Checkout WQ Files upstream
+        uses: actions/checkout@v4
+        with:
+          repository: kolbicz/WQFiles
+          path: upstream
+      - name: Show Xcode version
+        run: xcodebuild -version
+      - name: Inject SA module into WQ Files
+        run: |
+          cp sa-module/WQSA.h sa-module/WQSA.m upstream/
+          cd upstream
+          /usr/bin/sed -i '' 's/WQHotdog\.m main\.m/WQHotdog.m WQSA.m main.m/' build.sh
+          grep -q "WQSA.m" build.sh || { echo "patch failed"; exit 1; }
+          grep -n "WQSA.m" build.sh
+      - name: Build IPA (worse_query)
+        working-directory: upstream
+        env:
+          WQ_SKIP_PREFLIGHT: "1"
+        run: |
+          ./build.sh
+          mv WQFiles.ipa ../WQFiles-SA.ipa
+          ls -lh ../WQFiles-SA.ipa
+      - name: Build IPA (hotd0g)
+        working-directory: upstream
+        env:
+          WQ_SKIP_PREFLIGHT: "1"
+          WQ_ENTITLEMENTS: entitlements-hotd0g.plist
+          WQFILES_FINAL_IPA: WQFiles-SA-hotd0g.ipa
+        run: |
+          ./build.sh
+          mv WQFiles-SA-hotd0g.ipa ../
+          ls -lh ../WQFiles-SA-hotd0g.ipa
+      - name: Upload IPAs
+        uses: actions/upload-artifact@v4
+        with:
+          name: WQFiles-SA-ipa
+          path: |
+            WQFiles-SA.ipa
+            WQFiles-SA-hotd0g.ipa
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v1.0.0"
+          NOTES="WQ Files + SA roaming for iOS 27.0.1+. One-tap carrier-bundle swap, data editing, direct Settings links. Sign with AltStore/SideStore keeping the App Group entitlement."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" WQFiles-SA.ipa WQFiles-SA-hotd0g.ipa --clobber
+          else
+            gh release create "$TAG" WQFiles-SA.ipa WQFiles-SA-hotd0g.ipa --title "WQ Files + SA Roaming $TAG" --notes "$NOTES"
+          fi
+          gh release view "$TAG" --json url --jq .url
