@@ -60,7 +60,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          TAG="v1.0.0"
+          TAG="v1.0.1"
           NOTES="WQ Files + SA roaming for iOS 27.0.1+. One-tap carrier-bundle swap, data editing, direct Settings links. Sign with AltStore/SideStore keeping the App Group entitlement. Licensed GPL-3.0-or-later; upstream WQ Files by kolbicz (github.com/kolbicz/WQFiles), worse_query by forcequit, hotd0g by lost. See NOTICE.md and LICENSE."
           cp upstream/LICENSE ./LICENSE
           cp sa-module/NOTICE.md ./NOTICE.md
